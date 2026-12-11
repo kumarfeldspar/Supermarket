@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext } from "react";
 import axios from "axios";
 import "./Clerk.css";
 import jsPDF from "jspdf";
-import "jspdf-autotable";
+import autoTable from "jspdf-autotable";
 import { useNavigate } from "react-router-dom";
 import { GlobalContext } from "../../context/GlobalContext";
 
@@ -108,7 +108,7 @@ function Clerk() {
         ]);
       });
 
-      doc.autoTable({
+      autoTable(doc, {
         startY: 70,
         head: [headers],
         body: tableData,
